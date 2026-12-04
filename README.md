@@ -126,3 +126,4 @@ npm run build       # Production Vite bundle
 - **Public registration & password reset UI** are intentionally omitted for admins per security requirements; organizer accounts must be provisioned directly in Supabase Auth + `public.profiles`.
 - **Service Worker (`/sw.js`)** caches static app shell & assets only when served over HTTPS (or localhost) in production builds (`import.meta.env.PROD`), and intentionally bypasses `/admin`, `/host`, `/api/`, and cross-origin Supabase requests.
 # buzzr
+# buzzr
