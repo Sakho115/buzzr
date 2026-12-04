@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: #FAF9F6;
+  --surface: #FFFFFF;
+  --ink: #171717;
+  --muted: #595959;
+  --soft-grey: #E8E6E1;
+  --sketch-green: #4E9B70;
+  --sketch-yellow: #E8B94D;
+  --sketch-red: #D85B54;
+}
+
+/* Subtle paper-grain background without external image requests */
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(23, 23, 23, 0.025) 1px, transparent 0);
+  background-size: 28px 28px, 19px 19px;
+  background-position: 0 0, 9px 11px;
+  color: var(--ink);
+  min-height: 100dvh;
+}
+
+/* Accessible high-contrast focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Sketch-ink borders & tactile offset shadows */
+.sketch-card {
+  background-color: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 14px 4px 16px 6px / 6px 14px 4px 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sketch-card-flat {
+  background-color: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 10px 4px 12px 5px / 5px 10px 4px 12px;
+}
+
+.sketch-card-muted {
+  background-color: var(--soft-grey);
+  border: 2px solid var(--ink);
+  border-radius: 10px 5px 12px 4px / 4px 12px 5px 10px;
+}
+
+.sketch-btn {
+  border: 2px solid var(--ink);
+  border-radius: 10px 4px 11px 5px / 5px 10px 4px 11px;
+  box-shadow: 3px 3px 0 var(--ink);
+  min-height: 48px;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.sketch-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sketch-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.sketch-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sketch-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-1.2deg); }
+    75% { transform: rotate(1.2deg); }
+  }
+
+  .sketch-wiggle-hover:hover:not(:disabled) {
+    animation: sketch-wiggle 260ms ease-in-out;
+  }
+
+  .buzzer-pulse {
+    transition: transform 110ms ease, box-shadow 110ms ease;
+  }
+}
+
+.buzzer-giant {
+  border: 3px solid var(--ink);
+  border-radius: 28px 18px 32px 20px / 20px 30px 18px 28px;
+  box-shadow: 7px 7px 0 var(--ink);
+  min-height: 180px;
+}
+
+.buzzer-giant:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.buzzer-giant:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.buzzer-giant:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Form controls: >= 1rem to prevent mobile Safari auto-zoom, >= 48px tap height */
+.sketch-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 8px 4px 10px 5px / 5px 8px 4px 10px;
+  background-color: var(--surface);
+  color: var(--ink);
+  padding: 0.65rem 0.85rem;
+  width: 100%;
+}
+
+.sketch-input:user-invalid,
+.sketch-input[aria-invalid='true'] {
+  border-color: var(--sketch-red);
+  background-color: #FDF2F1;
+}
+
+.sketch-divider {
+  border: 0;
+  border-top: 2px dashed var(--ink);
+  opacity: 0.35;
+}
+
+/* Native <dialog> modal scroll containment (per Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 28rem);
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+dialog::backdrop {
+  background: rgba(23, 23, 23, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive container-query table styling */
+.table-container-wrap {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sketch-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sketch-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--soft-grey);
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+  font-weight: 700;
+  padding: 0.7rem 0.75rem;
+  z-index: 1;
+}
+
+.sketch-table tbody th,
+.sketch-table tbody td {
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+  padding: 0.7rem 0.75rem;
+  vertical-align: middle;
+}
+
+@container (width < 560px) {
+  .sketch-table-responsive,
+  .sketch-table-responsive thead,
+  .sketch-table-responsive tbody,
+  .sketch-table-responsive tr,
+  .sketch-table-responsive th,
+  .sketch-table-responsive td {
+    display: block;
+    width: 100%;
+  }
+
+  .sketch-table-responsive thead {
+    display: none;
+  }
+
+  .sketch-table-responsive tbody tr {
+    border: 2px solid var(--ink);
+    border-radius: 10px 4px 10px 4px;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+  }
+
+  .sketch-table-responsive tbody td,
+  .sketch-table-responsive tbody th {
+    border-bottom: 1px dashed rgba(23, 23, 23, 0.16);
+    padding: 0.4rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sketch-table-responsive tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .sketch-table-responsive tbody td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Visually hidden helper for screen reader announcements & skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Windows Forced Colors fallback */
+@media (forced-colors: active) {
+  .sketch-card,
+  .sketch-card-flat,
+  .sketch-btn,
+  .buzzer-giant,
+  .sketch-input {
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+}
